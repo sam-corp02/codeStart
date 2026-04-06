@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="CodeStart — Plateforme d'orientation pour les étudiants tech"/>
+  <title>CodeStart — Lance ta carrière tech</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+
+  <!-- FontAwesome — URL corrigée (ajout du /css/) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <link rel="stylesheet" href="base.css"/>
+  <link rel="stylesheet" href="accueil.css"/>
+  <link rel="stylesheet" href="filiere.css"/>
+  <link rel="stylesheet" href="components.css"/>
+</head>
+<body>
+
+  <!-- PAGE ACCUEIL -->
+  <div id="page-accueil" class="page active">
+    <canvas id="canvas-accueil"></canvas>
+    <div class="noise"></div>
+    <div class="scanlines"></div>
+
+    <nav class="nav-home" id="nav-home">
+      <div class="nav-logo">
+        <span class="logo-sym">{</span>Code<span class="logo-accent">Start</span><span class="logo-sym">}</span>
+      </div>
+      <div class="nav-meta">
+        <span class="nav-badge" id="stat-metiers">-- métiers</span>
+        <span class="nav-badge" id="stat-filieres">-- filières</span>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          Plateforme d'orientation tech · Édition étudiants
+        </div>
+
+        <h1 class="hero-title">
+          <span class="ht-line" style="--d:0ms">Construis</span>
+          <span class="ht-line ht-gradient" style="--d:140ms">ton futur</span>
+          <span class="ht-line" style="--d:280ms">dans le <span class="glitch" data-text="digital.">digital.</span></span>
+        </h1>
+
+        <p class="hero-desc">
+          Choisis ta filière, découvre les métiers qui t'attendent<br class="br-desktop"/>
+          et construis ton parcours de zéro jusqu'à l'emploi.
+        </p>
+
+        <div class="hero-search-wrap">
+          <div class="search-field" id="sf-home">
+            <i class="fas fa-search sf-icon"></i>
+            <input
+              type="text"
+              id="input-search-home"
+              placeholder="Rechercher un métier, une filière, une compétence…"
+              autocomplete="off"
+              spellcheck="false"
+            />
+            <button class="sf-clear" id="btn-clear-home" onclick="App.Search.clearHome()" aria-label="Effacer">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+          <div class="search-dropdown" id="dropdown-home"></div>
+        </div>
+
+        <div class="hero-cue">
+          <span>Explore les filières ci-dessous</span>
+          <span class="cue-dots"><span></span><span></span><span></span></span>
+        </div>
+      </div>
+
+      <div class="hero-orb orb-a"></div>
+      <div class="hero-orb orb-b"></div>
+      <div class="hero-orb orb-c"></div>
+    </section>
+
+    <section class="section-filieres" id="section-filieres">
+      <div class="section-label">// FILIÈRES DISPONIBLES</div>
+      <h2 class="section-title">Quelle est ta voie ?</h2>
+      <div class="filieres-grid" id="filieres-grid">
+        <div class="loading-cards">
+          <div class="spinner"></div>
+          <span>Chargement des filières…</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-top-metiers" id="section-top">
+      <div class="section-label">// TENDANCES</div>
+      <h2 class="section-title">Métiers les plus consultés</h2>
+      <div class="top-grid" id="top-grid">
+        <div class="loading-cards"><div class="spinner"></div></div>
+      </div>
+    </section>
+
+    <footer class="footer-home">
+      <div class="footer-logo">{CodeStart}</div>
+      <p>Fait pour les builders de demain · 2025</p>
+    </footer>
+  </div>
+
+
+  <!-- PAGE FILIÈRE (dynamique) -->
+  <div id="page-filiere" class="page">
+    <canvas class="canvas-filiere" id="canvas-filiere"></canvas>
+    <div class="noise"></div>
+
+    <nav class="nav-inner" id="nav-inner">
+      <button class="btn-back" onclick="App.Router.goHome()">
+        <i class="fas fa-chevron-left"></i>
+        <span>Accueil</span>
+      </button>
+      <div class="nav-logo">{CodeStart}</div>
+      <div class="nav-filiere-badge" id="nav-filiere-badge">—</div>
+    </nav>
+
+    <div class="filiere-hero" id="filiere-hero">
+      <div class="fh-loading"><div class="spinner"></div></div>
+    </div>
+
+    <div class="metiers-zone">
+      <div class="metiers-controls">
+        <div class="search-field inner-sf" id="sf-filiere">
+          <i class="fas fa-search sf-icon"></i>
+          <input
+            type="text"
+            id="input-search-filiere"
+            placeholder="Rechercher dans cette filière…"
+            autocomplete="off"
+            spellcheck="false"
+            oninput="App.Search.filterCards()"
+          />
+          <button class="sf-clear" onclick="App.Search.clearFiliere()" aria-label="Effacer">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        <div class="filters-bar" id="filters-bar"></div>
+      </div>
+
+      <div class="metiers-grid-zone" id="metiers-grid-zone">
+        <div class="loading-cards"><div class="spinner"></div></div>
+      </div>
+
+      <div class="no-results hidden" id="no-results">
+        <i class="fas fa-search"></i>
+        <p>Aucun métier ne correspond à votre recherche.</p>
+      </div>
+    </div>
+
+    <footer class="footer-filiere">
+      <p>Les parcours d'apprentissage détaillés arrivent bientôt sur <strong>CodeStart</strong>.</p>
+    </footer>
+  </div>
+
+
+  <!-- MODAL MÉTIER -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Détail du métier">
+    <div class="modal-box" id="modal-box">
+      <button class="modal-close" onclick="App.Modal.close()" aria-label="Fermer">
+        <i class="fas fa-times"></i>
+      </button>
+      <div id="modal-content">
+        <div class="loading-cards"><div class="spinner"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS -->
+  <div id="toast-container"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="three-bg.js"></script>
+  <script src="modal.js"></script>
+  <script src="search.js"></script>
+  <script src="metiers.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

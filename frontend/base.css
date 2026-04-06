@@ -1,0 +1,264 @@
+/* ==========================================================
+   base.css — reset, variables CSS, typographie, utilitaires
+   ========================================================== */
+
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg:       #020609;
+  --bg-2:     #050c14;
+  --surf:     #07111f;
+  --surf-2:   #0b1829;
+  --border:   #0f2035;
+  --border-2: #16304d;
+
+  --text:     #ddeeff;
+  --text-2:   #7a9ab8;
+  --text-3:   #354d63;
+
+  --c-glar:   #00f5d4;
+  --c-rt:     #ff6b35;
+  --c-rh:     #c77dff;
+
+  --red:      #ff3b5c;
+  --gold:     #f5c518;
+  --green:    #22c55e;
+
+  --font-title: 'Orbitron', sans-serif;
+  --font-body:  'Exo 2', sans-serif;
+  --font-mono:  'JetBrains Mono', monospace;
+
+  --radius:    14px;
+  --radius-sm: 8px;
+  --radius-xs: 5px;
+
+  --shadow:    0 16px 48px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  /* Évite le zoom involontaire sur iOS au tap sur un input */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--c-glar);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+a:hover { opacity: 0.8; }
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+  border: none;
+  background: none;
+  /* Supprime le highlight bleu sur tap mobile */
+  -webkit-tap-highlight-color: transparent;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── Scrollbar ────────────────────────────────────────── */
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--c-glar); }
+
+/* ── Pages SPA ────────────────────────────────────────── */
+
+.page {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+}
+
+.page.active {
+  display: block;
+  animation: page-appear 0.5s ease both;
+}
+
+@keyframes page-appear {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Overlays décoratifs ──────────────────────────────── */
+
+.noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.06) 2px,
+    rgba(0, 0, 0, 0.06) 4px
+  );
+}
+
+/* ── Labels et titres de section ──────────────────────── */
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--c-glar);
+  letter-spacing: 0.2em;
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+
+.section-title {
+  font-family: var(--font-title);
+  font-size: clamp(1.4rem, 3vw, 2.4rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 36px;
+}
+
+/* ── Spinner ──────────────────────────────────────────── */
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid var(--border-2);
+  border-top-color: var(--c-glar);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  /* GPU pour éviter le jank */
+  will-change: transform;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 60px;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  grid-column: 1 / -1;
+}
+
+/* ── Badges de niveau ─────────────────────────────────── */
+
+.lvl {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 3px 10px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.lvl-debutant      { background: rgba(34, 197, 94, 0.1);  color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.25); }
+.lvl-intermediaire { background: rgba(251, 191, 36, 0.1); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.25); }
+.lvl-avance        { background: rgba(239, 68, 68, 0.1);  color: #f87171; border: 1px solid rgba(248, 113, 113, 0.25); }
+
+/* ── Utilitaires ──────────────────────────────────────── */
+
+.hidden { display: none !important; }
+
+/* ── Toast notifications ──────────────────────────────── */
+
+#toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Sur mobile : centré et pleine largeur */
+  max-width: calc(100vw - 32px);
+}
+
+.toast {
+  background: var(--surf-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  padding: 12px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toast-in 0.3s ease both;
+  max-width: 320px;
+  box-shadow: var(--shadow-sm);
+}
+
+.toast.toast-error { border-left: 3px solid var(--red);   }
+.toast.toast-ok    { border-left: 3px solid var(--green); }
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+@keyframes toast-out {
+  from { opacity: 1; transform: translateX(0);    }
+  to   { opacity: 0; transform: translateX(20px); }
+}
+
+/* ── Animations globales ──────────────────────────────── */
+
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-14px); }
+  to   { opacity: 1; transform: translateY(0);     }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes card-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+/* ── Responsive base ──────────────────────────────────── */
+
+@media (max-width: 480px) {
+  :root { font-size: 15px; }
+  #toast-container { bottom: 16px; right: 16px; }
+  .toast { max-width: 100%; font-size: 0.72rem; }
+}
